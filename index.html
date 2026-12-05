@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ayyappa Swamy Gollapalli | Java Backend Developer</title>
+<meta name="description" content="Portfolio of Ayyappa Swamy Gollapalli, entry-level Java developer skilled in Spring Boot, REST APIs, Spring Data JPA and MySQL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f6fa; --surface:#ffffff; --ink:#12203a; --muted:#52607a; --line:#d5dde8;
+  --accent:#1f5fbf; --accent-ink:#ffffff; --warm:#c46a00; --code-bg:#12203a; --code-ink:#dbe6f7;
+  --key:#8cb7ff; --str:#f5c26b; --num:#7fd6b0;
+  --font:"Bricolage Grotesque","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:ui-monospace,"Cascadia Code",Consolas,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1626; --surface:#162136; --ink:#e8eefb; --muted:#9aa9c4; --line:#2a3955;
+    --accent:#6ea2ff; --accent-ink:#0e1626; --warm:#f0a64b; --code-bg:#0a111e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1626; --surface:#162136; --ink:#e8eefb; --muted:#9aa9c4; --line:#2a3955;
+  --accent:#6ea2ff; --accent-ink:#0e1626; --warm:#f0a64b; --code-bg:#0a111e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:1.05rem;line-height:1.65}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem}
+nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:600;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+#theme{background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:.3rem .7rem;font:inherit;font-size:.9rem;cursor:pointer}
+section{padding:4.5rem 0 1rem}
+h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;margin:0 0 1rem;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem);margin:0 0 1.5rem;font-weight:800;letter-spacing:-.01em}
+h3{margin:0 0 .25rem;font-size:1.2rem}
+p{margin:0 0 1rem;max-width:68ch}
+.muted{color:var(--muted)}
+.hero{padding-top:3.5rem;display:grid;grid-template-columns:1.1fr 1fr;gap:2.5rem;align-items:center}
+.hero .role{font-size:1.25rem;color:var(--muted);margin-bottom:1.5rem}
+.btns{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:.7rem 1.3rem;border-radius:10px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.btn:hover{filter:brightness(1.08)}
+/* API console: the one memorable element */
+.console{background:var(--code-bg);border-radius:14px;overflow:hidden;box-shadow:0 18px 40px -20px rgba(18,32,58,.55)}
+.console .tabs{display:flex;gap:.25rem;padding:.6rem .6rem 0;background:rgba(255,255,255,.05);flex-wrap:wrap}
+.console button{background:transparent;border:0;color:#9db0d1;font:600 .85rem var(--mono);padding:.55rem .8rem;border-radius:8px 8px 0 0;cursor:pointer}
+.console button[aria-selected="true"]{background:var(--code-bg);color:#fff}
+.console .status{padding:.6rem 1rem;font:.8rem var(--mono);color:#7fd6b0;border-bottom:1px solid rgba(255,255,255,.08)}
+.console pre{margin:0;padding:1rem;font:.88rem/1.55 var(--mono);color:var(--code-ink);min-height:250px;overflow-x:auto;white-space:pre}
+.k{color:var(--key)} .s{color:var(--str)} .n{color:var(--num)}
+.grid{display:grid;gap:1.25rem}
+.skills{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:1.25rem 1.4rem}
+.box h3{font-size:1.05rem;color:var(--warm)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.5rem}
+.chip{border:1px solid var(--line);border-radius:999px;padding:.15rem .75rem;font-size:.9rem;background:var(--bg)}
+.project{display:grid;grid-template-columns:200px 1fr;gap:1.5rem;padding:1.6rem 0;border-top:1px solid var(--line)}
+.project:last-child{border-bottom:1px solid var(--line)}
+.project ul{margin:.6rem 0 0;padding-left:1.1rem}
+.project li{margin-bottom:.35rem}
+.stack{color:var(--muted);font-size:.95rem}
+.timeline{border-left:3px solid var(--accent);padding-left:1.5rem;margin-left:.4rem}
+.timeline .item{margin-bottom:2rem;position:relative}
+.timeline .item::before{content:"";position:absolute;left:-2.05rem;top:.5rem;width:13px;height:13px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.when{color:var(--warm);font-weight:600;font-size:.95rem}
+.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.contact a.big{font-size:1.4rem;font-weight:800;word-break:break-all}
+footer{margin-top:4rem;padding:2rem 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+@media (max-width:800px){
+  .hero{grid-template-columns:1fr}
+  .project{grid-template-columns:1fr;gap:.5rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Ayyappa Swamy</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button id="theme" type="button" aria-label="Switch colour theme">Theme</button>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+
+  <section class="hero">
+    <div>
+      <h1>Ayyappa Swamy Gollapalli</h1>
+      <p class="role">Entry-level Java backend developer building REST APIs with Spring Boot and MySQL.</p>
+      <p>2025 B.Tech graduate. I build clean, layered applications and test every endpoint before calling it done.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my projects</a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+    </div>
+
+    <div class="console" aria-label="Interactive API console about Ayyappa">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-ep="profile">GET /profile</button>
+        <button role="tab" aria-selected="false" data-ep="skills">GET /skills</button>
+        <button role="tab" aria-selected="false" data-ep="projects">GET /projects</button>
+      </div>
+      <div class="status">200 OK &nbsp;application/json</div>
+      <pre id="out" aria-live="polite"></pre>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About me</h2>
+    <p>I am a 2025 B.Tech graduate in Electronics and Communication Engineering who moved into software because I enjoy building things that work reliably. My project work is in Java backend development: Core Java, Spring Boot, RESTful APIs, Spring Data JPA, Hibernate and MySQL.</p>
+    <p>I built an Employee Management System with full CRUD operations and a Controller, Service and Repository structure, and I test APIs with Postman. I am looking for an entry-level Java Developer role where I can help build reliable, maintainable software.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="grid skills">
+      <div class="box"><h3>Programming</h3><div class="chips"><span class="chip">Core Java</span><span class="chip">OOP</span><span class="chip">SDLC</span></div></div>
+      <div class="box"><h3>Backend</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Spring Data JPA</span><span class="chip">Hibernate</span></div></div>
+      <div class="box"><h3>APIs</h3><div class="chips"><span class="chip">RESTful APIs</span><span class="chip">CRUD operations</span><span class="chip">Postman</span></div></div>
+      <div class="box"><h3>Database</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">SQL</span></div></div>
+      <div class="box"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Maven</span><span class="chip">Eclipse IDE</span><span class="chip">VS Code</span></div></div>
+      <div class="box"><h3>Platforms</h3><div class="chips"><span class="chip">Pega</span><span class="chip">Salesforce Admin</span></div></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+
+    <article class="project">
+      <div>
+        <h3>Employee Management System</h3>
+        <div class="stack">Java, Spring Boot, MySQL</div>
+      </div>
+      <div>
+        <p>A backend application that manages employee records.</p>
+        <ul>
+          <li>Built RESTful APIs for Create, Read, Update and Delete operations on employee records.</li>
+          <li>Connected Spring Data JPA and Hibernate to MySQL for persistent storage.</li>
+          <li>Organised the code into Controller, Service and Repository layers for easier maintenance.</li>
+          <li>Tested endpoints and request-response behaviour with Postman.</li>
+        </ul>
+        <!-- Add your link: <p><a href="https://github.com/YOUR-USERNAME/YOUR-REPO">View on GitHub</a></p> -->
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>Instamart Automation Application</h3>
+        <div class="stack">Pega Platform v23</div>
+      </div>
+      <div>
+        <p>A grocery delivery workflow built with Pega Case Management.</p>
+        <ul>
+          <li>Modelled three core case types covering the order lifecycle, from placing an order to tracking delivery.</li>
+          <li>Configured SLAs, decision tables and assignments.</li>
+          <li>Designed the workflow to cut manual processing steps, with an estimated 30% reduction.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience and certifications</h2>
+    <div class="grid two">
+      <div class="timeline">
+        <div class="item">
+          <div class="when">Nov 2023 to Jan 2024</div>
+          <h3>Salesforce Administrator Virtual Internship</h3>
+          <div class="muted">SmartInternz</div>
+          <p>Worked with organisation setup, Sales Cloud, Service Cloud, Flow, process automation, security, data management, reports and dashboards. Completed the Security Specialist, Business Administration Specialist and Admin Super Set Superbadges.</p>
+        </div>
+        <div class="item">
+          <div class="when">Jun 2023 to Jul 2023</div>
+          <h3>Telecommunications Intern</h3>
+          <div class="muted">BSNL, Visakhapatnam</div>
+          <p>Gained practical exposure to telecommunications infrastructure, network operations and maintenance.</p>
+        </div>
+      </div>
+      <div class="box">
+        <h3>Certifications</h3>
+        <ul>
+          <li>Pega Certified System Architect (CSA)</li>
+          <li>Java Full Stack, JSpiders</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="grid two">
+      <div class="box"><div class="when">2021 to 2025</div><h3>B.Tech, Electronics and Communication Engineering</h3><div class="muted">Avanthi Institute of Engineering and Technology, Tagarapuvalasa, Andhra Pradesh</div><p>CGPA: 7.69 / 10</p></div>
+      <div class="box"><div class="when">2019 to 2021</div><h3>Intermediate, MPC</h3><div class="muted">Sri Chaitanya Junior College, Andhra Pradesh</div><p>86.7%</p></div>
+      <div class="box"><div class="when">2019</div><h3>Matriculation</h3><div class="muted">Sri Chaitanya E.M. School, Andhra Pradesh</div><p>CGPA: 9.7 / 10</p></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact me</h2>
+    <p>I am open to entry-level Java Developer roles. Send me a message and I will reply.</p>
+    <p><a class="big" href="mailto:gollapalliayyappa7@gmail.com">gollapalliayyappa7@gmail.com</a></p>
+    <p>Phone: <a href="tel:+916281206004">+91 6281206004</a></p>
+    <div class="btns">
+      <!-- Replace the # below with your real profile links -->
+      <a class="btn ghost" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="#" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="yr"></span> Ayyappa Swamy Gollapalli</div>
+</footer>
+
+<script>
+const data = {
+  profile: {
+    name: "Ayyappa Swamy Gollapalli",
+    role: "Java Backend Developer (entry level)",
+    graduated: 2025,
+    degree: "B.Tech, ECE",
+    cgpa: 7.69,
+    email: "gollapalliayyappa7@gmail.com",
+    available: true
+  },
+  skills: {
+    language: ["Core Java", "OOP"],
+    backend: ["Spring Boot", "Spring Data JPA", "Hibernate"],
+    api: ["REST", "CRUD", "Postman"],
+    database: ["MySQL", "SQL"],
+    tools: ["Git", "GitHub", "Maven", "Eclipse"]
+  },
+  projects: [
+    { id: 1, name: "Employee Management System", stack: ["Java", "Spring Boot", "MySQL"], layers: ["Controller", "Service", "Repository"] },
+    { id: 2, name: "Instamart Automation Application", stack: ["Pega Platform v23"], caseTypes: 3 }
+  ]
+};
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function paint(json){
+  return esc(json).replace(/("[^"]+")(\s*:)/g,'<span class="k">$1</span>$2')
+    .replace(/: ("[^"]*")/g,': <span class="s">$1</span>')
+    .replace(/([\[,]\s*)("[^"]*")/g,'$1<span class="s">$2</span>')
+    .replace(/: (\d+(\.\d+)?|true|false)/g,': <span class="n">$1</span>');
+}
+const out = document.getElementById("out");
+function show(ep){
+  out.innerHTML = paint(JSON.stringify(data[ep], null, 2));
+  document.querySelectorAll(".console [role=tab]").forEach(b =>
+    b.setAttribute("aria-selected", b.dataset.ep === ep));
+}
+document.querySelectorAll(".console [role=tab]").forEach(b =>
+  b.addEventListener("click", () => show(b.dataset.ep)));
+show("profile");
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+const root = document.documentElement, btn = document.getElementById("theme");
+btn.addEventListener("click", () => {
+  const dark = getComputedStyle(root).getPropertyValue("--bg").trim() === "#0e1626";
+  root.setAttribute("data-theme", dark ? "light" : "dark");
+});
+</script>
+</body>
+</html>
